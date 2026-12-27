@@ -1,4 +1,4 @@
-# Configuración regional (Locale UTF-8)
+# ConfiguraciÃ³n regional (Locale UTF-8)
 export LANG=es_EC.UTF-8
 export LC_ALL=es_EC.UTF-8
 export LC_CTYPE=es_EC.UTF-8
@@ -66,7 +66,7 @@ export SUDO_EDITOR="emacs -nw"
 # Cargo
 export PATH="$HOME/.cargo/bin:$PATH"
 
-# Función envoltorio para Emacs en terminal
+# FunciÃ³n envoltorio para Emacs en terminal
 emacs() {
     command emacs -nw "$@"
 }
