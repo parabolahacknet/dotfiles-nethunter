@@ -34,6 +34,13 @@ if [[ -z "$INSIDE_EMACS" ]]; then
     alias ll='lsd -la'
     alias la='lsd -a'
     alias lt='lsd --tree'
+fi
+
+# En Arch Linux es bat
+# En Kali Linux es batcat
+if command -v bat &>/dev/null; then
+    alias cat='bat --paging=never --style=plain'
+elif command -v batcat &>/dev/null; then
     alias cat='batcat --paging=never --style=plain'
 fi
 
