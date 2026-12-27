@@ -1,16 +1,3 @@
-# Configuración regional (Locale UTF-8)
-export LANG=es_EC.UTF-8
-export LC_ALL=es_EC.UTF-8
-export LC_CTYPE=es_EC.UTF-8
-
-# Dotnet
-export DOTNET_ROOT=$HOME/.dotnet
-export PATH="$PATH:$HOME/.dotnet"
-export PATH="$PATH:$HOME/.dotnet/tools"
-
-# Rutas de usuario
-export PATH="$HOME/.local/bin:$PATH"
-
 # Historial
 HISTFILE=~/.zsh_history
 HISTSIZE=10000
@@ -37,17 +24,17 @@ if [[ -z "$INSIDE_EMACS" ]]; then
 fi
 
 # En Arch Linux es bat
-# En Kali Linux es batcat
 if command -v bat &>/dev/null; then
     alias cat='bat --paging=never --style=plain'
+# En Kali Linux es batcat
 elif command -v batcat &>/dev/null; then
     alias cat='batcat --paging=never --style=plain'
 fi
 
-# zsh-autosuggestions
+# Plugins para zsh
 # Ruta en Arch Linux
 if [[ -f /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
-        source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+    source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 # Ruta en Kali Linux
 elif [[ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
     source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
@@ -56,19 +43,28 @@ fi
 # Starship
 # Iniciar Starship solo si no estamos bajo el shell interno de Emacs
 if [[ "$TERM" != "dumb" && -z "$INSIDE_EMACS" ]]; then
-    eval "$(starship init zsh)"
+  eval "$(starship init zsh)"
 fi
 
-# Editor de texto por defecto
+# Cambiar el editor de texto por defecto de ranger
 export EDITOR="emacs -nw"
+
+# Cambiar el editor de texto por defecto de sudoedit
 export SUDO_EDITOR="emacs -nw"
 
 # Cargo
 export PATH="$HOME/.cargo/bin:$PATH"
 
-# Función envoltorio para Emacs en terminal
+# Agregar las herramientas del SDK de .NET Core
+export PATH="$PATH:/home/parabola/.dotnet/tools"
+
 emacs() {
+    # Cambia el fondo de la ventana activa de Kitty a blanco y el texto a negro
+    kitten @ set-colors background=white foreground=black
+    # Lanza Emacs en modo terminal, pasando todos los argumentos
     command emacs -nw "$@"
+    # Al salir, restaura los colores originales de Kitty
+    kitten @ set-colors --reset
 }
 
 # syntax-highlighting siempre al final
@@ -77,5 +73,5 @@ if [[ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.
     source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 # Ruta en Kali Linux
 elif [[ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
-        source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+    source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
