@@ -56,15 +56,20 @@ export SUDO_EDITOR="emacs -nw"
 export PATH="$HOME/.cargo/bin:$PATH"
 
 # Agregar las herramientas del SDK de .NET Core
-export PATH="$PATH:/home/parabola/.dotnet/tools"
+export PATH="$PATH:$HOME/.dotnet/tools"
 
 emacs() {
-    # Cambia el fondo de la ventana activa de Kitty a blanco y el texto a negro
-    kitten @ set-colors background=white foreground=black
-    # Lanza Emacs en modo terminal, pasando todos los argumentos
-    command emacs -nw "$@"
-    # Al salir, restaura los colores originales de Kitty
-    kitten @ set-colors --reset
+    if [[ -n "$KITTY_WINDOW_ID" ]]; then
+	# Cambia el fondo de la ventana activa de Kitty a blanco y el texto a negro
+	kitten @ set-colors background=white foreground=black
+	# Lanza Emacs en modo terminal, pasando todos los argumentos
+	command emacs -nw "$@"
+	# Al salir, restaura los colores originales de Kitty
+	kitten @ set-colors --reset
+    else
+	# Lanza Emacs en modo terminal, pasando todos los argumentos
+	command emacs -nw "$@"
+    fi
 }
 
 # syntax-highlighting siempre al final
