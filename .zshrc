@@ -50,7 +50,7 @@ fi
 export EDITOR="emacs -nw"
 
 # Cambiar el editor de texto por defecto de sudoedit
-/doexport SUDO_EDITOR="emacs -nw"
+export SUDO_EDITOR="emacs -nw"
 
 # Cargo
 export PATH="$HOME/.cargo/bin:$PATH"
