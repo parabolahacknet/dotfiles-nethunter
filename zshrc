@@ -62,7 +62,6 @@ export PATH="$HOME/.cargo/bin:$PATH"
 # Función envoltorio para Emacs en terminal
 emacs() {
     command emacs -nw "$@"
-    
 }
 
 # syntax-highlighting siempre al final
