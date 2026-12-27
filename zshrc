@@ -1,11 +1,15 @@
+# Configuración regional (Locale UTF-8)
 export LANG=es_EC.UTF-8
 export LC_ALL=es_EC.UTF-8
 export LC_CTYPE=es_EC.UTF-8
 
 # Dotnet
 export DOTNET_ROOT=$HOME/.dotnet
-export PATH=$PATH:$HOME/.dotnet
-export PATH=$PATH:$HOME/.dotnet/tools
+export PATH="$PATH:$HOME/.dotnet"
+export PATH="$PATH:$HOME/.dotnet/tools"
+
+# Rutas de usuario
+export PATH="$HOME/.local/bin:$PATH"
 
 # Historial
 HISTFILE=~/.zsh_history
@@ -25,39 +29,47 @@ autoload -Uz compinit
 compinit
 
 # Alias
-# ~/.zshrc
 if [[ -z "$INSIDE_EMACS" ]]; then
-  alias ls='lsd'
-  alias ll='lsd -la'
-  alias la='lsd -a'
-  alias lt='lsd --tree'
-  alias cat='batcat --paging=never --style=plain'
+    alias ls='lsd'
+    alias ll='lsd -la'
+    alias la='lsd -a'
+    alias lt='lsd --tree'
+    alias cat='batcat --paging=never --style=plain'
 fi
 
-# Plugins (Arch Linux)
-[[ -f /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && \
-  source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+# zsh-autosuggestions
+# Ruta en Arch Linux
+if [[ -f /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+        source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Ruta en Kali Linux
+elif [[ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+    source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
 
 # Starship
 # Iniciar Starship solo si no estamos bajo el shell interno de Emacs
 if [[ "$TERM" != "dumb" && -z "$INSIDE_EMACS" ]]; then
-  eval "$(starship init zsh)"
+    eval "$(starship init zsh)"
 fi
 
-# Cambiar el editor de texto por defecto de ranger
+# Editor de texto por defecto
 export EDITOR="emacs -nw"
-
-# Cambiar el editor de texto por defecto de sudoedit
 export SUDO_EDITOR="emacs -nw"
 
 # Cargo
 export PATH="$HOME/.cargo/bin:$PATH"
 
+# Función envoltorio para Emacs en terminal
 emacs() {
-  # Lanza Emacs en modo terminal, pasando todos los argumentos
-  command emacs -nw "$@"
+    command emacs -nw "$@"
+    
 }
 
 # syntax-highlighting siempre al final
-[[ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && \
-  source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# Ruta en Arch Linux
+if [[ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+    source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# Ruta en Kali Linux
+elif [[ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+        source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
