@@ -99,7 +99,7 @@
   (dashboard-set-heading-icons t)
   (dashboard-set-file-icons t)
   (dashboard-center-content nil)
-  (dashboard-startup-banner (expand-file-name "agnuheadterm-xterm.txt" user-emacs-directory))
+  (dashboard-startup-banner 'official)
   (dashboard-banner-logo-title "Bienvenido a GNU Emacs")
   (dashboard-set-init-info t)
   (dashboard-items '((recents . 10)
